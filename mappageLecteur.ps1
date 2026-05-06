@@ -1,0 +1,54 @@
+﻿# =============================================
+# Script : Map-NetworkDrives.ps1
+# Description : Mappe automatiquement des partages réseau
+# =============================================
+
+$DOMAIN = "TECNOCOP"
+$SERVER1 = "srv-win-1"
+$DOSSIER = "MonDossierPartage"
+$LECTEUR_Z = "Z"
+$GROUPE = ""
+$UTILISATEUR = "soi.mou"
+
+# Définir vos partages ici
+$NetworkShares = @(
+    @{Drive=$LECTEUR_Z; Path="\\$SERVER1\$DOSSIER"; User="$DOMAIN\$UTILISATEUR"; Password=""}
+   # @{Drive="Y"; Path="\\Serveur2\Partage2"; User=$null; Password=$null}
+   # @{Drive="X"; Path="\\Serveur3\Partage3"; User="DOMAIN\User2"; Password="MotDePasse2"}
+)
+
+foreach ($share in $NetworkShares) {
+
+    $driveLetter = $share.Drive
+    $path       = $share.Path
+    $user       = $share.User
+    $password   = $share.Password
+
+    # Vérifier si le lecteur est déjà mappé
+    if (Get-PSDrive -Name $driveLetter -ErrorAction SilentlyContinue) {
+        Write-Host "Le lecteur $driveLetter est déjà mappé. Il sera d'abord supprimé..."
+        Remove-PSDrive -Name $driveLetter -Force
+    }
+
+    try {
+        if ($user -and $password) {
+            # Créer les informations d'identification
+            $securePass = ConvertTo-SecureString $password -AsPlainText -Force
+            $cred = New-Object System.Management.Automation.PSCredential ($user, $securePass)
+
+            # Mapper le lecteur avec identifiants
+            New-PSDrive -Name $driveLetter -PSProvider FileSystem -Root $path -Credential $cred -Persist
+        } else {
+            # Mapper le lecteur sans identifiants
+            New-PSDrive -Name $driveLetter -PSProvider FileSystem -Root $path -Persist
+        }
+
+        Write-Host "✅ Lecteur $driveLetter mappé vers $path avec succès !"
+    } catch {
+        Write-Host "❌ Erreur lors du mappage du lecteur $driveLetter vers $path : $_"
+    }
+}
+
+# Afficher tous les lecteurs mappés
+Write-Host "`nLecteurs actuellement mappés :"
+Get-PSDrive -PSProvider FileSystem | Format-Table Name, Root, Description
