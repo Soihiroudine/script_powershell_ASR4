@@ -10,10 +10,10 @@ version 1.1
 #>
 
 # Fonction pour savoir qu'un tuilisateur est existant
-#function UserExist {
-#    param ( [string]$User)
-#    return (Get-ADUser -Filter { samAccountName -like $User }).Count -ne 0
-#}
+function UserExist {
+    param ( [string]$User)
+    return (Get-ADUser -Filter { samAccountName -like $User }) -ne $null
+}
 
 # On demande le nom et prénom
 $Nom = Read-Host "Nom "
@@ -29,6 +29,12 @@ Write-Host ""
 Write-Host "Votre Login Générer" -ForegroundColor Green
 Write-Host "Login : $Login"
 Write-Host ""
+
+if (UserExist -User $Login) {
+    Write-Host "$Login - Existe"
+}else {
+    Write-Host "$Login - n'existe pas"
+}
 
 # On va créer un utilisateur dans l'active directory
 try {
