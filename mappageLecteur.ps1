@@ -1,8 +1,14 @@
-﻿# =============================================
+﻿
+<#
+
+Auteur : MOUSSA Soihiroudine
+
+# =============================================
 # Script : Map-NetworkDrives.ps1
 # Description : Mappe automatiquement des partages réseau
 # =============================================
 
+#>
 $DOMAIN = "TECNOCOP"
 $SERVER1 = "srv-win-1"
 $DOSSIER = "MonDossierPartage"
