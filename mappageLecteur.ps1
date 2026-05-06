@@ -1,14 +1,13 @@
-﻿
 <#
-
 Auteur : MOUSSA Soihiroudine
 
 # =============================================
 # Script : Map-NetworkDrives.ps1
 # Description : Mappe automatiquement des partages réseau
 # =============================================
-
 #>
+
+
 $DOMAIN = "TECNOCOP"
 $SERVER1 = "srv-win-1"
 $DOSSIER = "MonDossierPartage"
@@ -16,24 +15,25 @@ $LECTEUR_Z = "Z"
 $GROUPE = ""
 $UTILISATEUR = "soi.mou"
 
-# Définir vos partages ici
+# Définir vos partages ici, c'est une liste qui va avoir comme valeur des dictionnaires
 $NetworkShares = @(
     @{Drive=$LECTEUR_Z; Path="\\$SERVER1\$DOSSIER"; User="$DOMAIN\$UTILISATEUR"; Password=""}
    # @{Drive="Y"; Path="\\Serveur2\Partage2"; User=$null; Password=$null}
    # @{Drive="X"; Path="\\Serveur3\Partage3"; User="DOMAIN\User2"; Password="MotDePasse2"}
 )
 
+# Pour chaque partage existant dans notre variable $NetworkShares, nous allons les mappé
 foreach ($share in $NetworkShares) {
-
-    $driveLetter = $share.Drive
-    $path       = $share.Path
-    $user       = $share.User
-    $password   = $share.Password
+    $driveLetter = $share.Drive # La lettre du lecteur
+    $path       = $share.Path # Le chemin du réseau
+    $user       = $share.User # L'utilisateur 
+    $password   = $share.Password # Le mot de passe
 
     # Vérifier si le lecteur est déjà mappé
+    # Cette partie la à changer, il faudra que se soit l'utilisateur lui même qui accèpte que se soit supprimé par une double acceptation
     if (Get-PSDrive -Name $driveLetter -ErrorAction SilentlyContinue) {
         Write-Host "Le lecteur $driveLetter est déjà mappé. Il sera d'abord supprimé..."
-        Remove-PSDrive -Name $driveLetter -Force
+        # Remove-PSDrive -Name $driveLetter -Force
     }
 
     try {
