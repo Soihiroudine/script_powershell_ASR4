@@ -6,7 +6,7 @@ Auteur : Moussa Soihiroudine
 
 Le script va Créer Un utilisateur dans notre domaine active directory
 
-version 1.1
+version 1.2
 #>
 
 # Fonction pour savoir qu'un tuilisateur est existant
@@ -31,18 +31,21 @@ Write-Host "Login : $Login"
 Write-Host ""
 
 if (UserExist -User $Login) {
-    Write-Host "$Login - Existe"
+    Write-Host "$Login - Existe" -ForegroundColor Green
 }else {
-    Write-Host "$Login - n'existe pas"
-}
-
-# On va créer un utilisateur dans l'active directory
+    Write-Host "$Login - n'existe pas" -ForegroundColor Cyan
+    Write-Host "Création Utilisateur" -ForegroundColor Cyan
+    # On va créer un utilisateur dans l'active directory
 try {
     # Ajout d'un utilisateur dans l'AD"
     New-ADUser -Name "$Prenom $Nom" -GivenName $Prenom -Surname $Nom -SamAccountName $Login -AccountPassword (ConvertTo-SecureString $Password -AsPlainText -Force) -Enabled $true -ChangePasswordAtLogon $false -ErrorAction Stop
     
+    Write-Host ""
     Write-Host "Création de nom dans AD : Réussie" -ForegroundColor Green
 }catch {
     Write-Host "Erreur dans l'utilisateur" -ForegroundColor Red
 }
+}
+
+
 
