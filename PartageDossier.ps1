@@ -8,7 +8,6 @@ Version : 1.0
 
 $DOMAIN = "TECHNOCOP"
 
-
 # Définir le chemin du dossier à partager
 $FolderPath = "C:\Partages\MonDossier"
 
@@ -19,7 +18,7 @@ $ShareName = "MonDossierPartage"
 $ShareDescription = "Partage pour utilisateurs du domaine"
 
 # Définir les utilisateurs ou groupes avec les permissions
-# Exemple : "DOMAIN\GroupName" ou "DOMAIN\UserName"
+# Exemple : "DOMAIN\GroupeNom" ou "DOMAIN\NomUtilisateur"
 $Permissions = @(
     @{Name="$DOMAIN\soi.mou"; Access="Read"},       # Permission lecture seule
     @{Name="$DOMAIN\Administrateur"; Access="FullControl"}      # Permission contrôle total
@@ -31,7 +30,8 @@ if (!(Test-Path -Path $FolderPath)) {
     Write-Host "Dossier créé à l'emplacement : $FolderPath"
 }
 
-$Existe = 0
+# Une Variable qui va avoir pour rôle de vérifier que le dossier partager Existe
+$DossierExiste = 0
 
 # Créer le partage réseau
 if (!(Get-SmbShare -Name $ShareName -ErrorAction SilentlyContinue)) {
@@ -41,15 +41,15 @@ if (!(Get-SmbShare -Name $ShareName -ErrorAction SilentlyContinue)) {
         $Existe = $Existe + 1
     }catch {
         Write-Host "Erreur dans la création de dossier" -ForegroundColor Red
-        $Existe = 0
+        $DossierExiste = 0
     }
     
 } else {
     Write-Host "Le partage '$ShareName' existe déjà"
-    $Existe = $Existe + 1
+    $DossierExiste = $DossierExiste + 1
 }
 
-if ($Existe -gt 0) {
+if ($DossierExiste -gt 0) {
     # Ajouter les permissions pour chaque utilisateur ou groupe
     foreach ($perm in $Permissions) {
         $name = $perm.Name
@@ -62,13 +62,16 @@ if ($Existe -gt 0) {
                 default       { throw "Type de permission non supporté : $access" }
             }
             Write-Host "Permission '$access' accordée à $name"
+            Write-Host ""
         } catch {
-            Write-Host "Erreur pour $name : $_"
+            Write-Host "Erreur pour $name : $_" -ForegroundColor Red
         }
     }
 
     # Afficher les permissions du partage
     Get-SmbShareAccess -Name $ShareName | Format-Table
 
-    Write-Host "Le partage du dossier est configuré avec succès !"
+    Write-Host "Le partage du dossier est configuré avec succès !" -ForegroundColor Green
+}else {
+    Write-Host "Le dossier n'existe pas" -ForegroundColor Red
 }
