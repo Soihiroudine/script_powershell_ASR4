@@ -12,7 +12,7 @@ version 1.2
 # Fonction pour savoir qu'un tuilisateur est existant
 function UserExist {
     param ( [string]$User)
-    return (Get-ADUser -Filter { samAccountName -like $User }) -ne $null
+    return ($null -ne (Get-ADUser -Filter { samAccountName -like $User })) 
 }
 
 # On demande le nom et prénom
@@ -36,15 +36,15 @@ if (UserExist -User $Login) {
     Write-Host "$Login - n'existe pas" -ForegroundColor Cyan
     Write-Host "Création Utilisateur" -ForegroundColor Cyan
     # On va créer un utilisateur dans l'active directory
-try {
-    # Ajout d'un utilisateur dans l'AD"
-    New-ADUser -Name "$Prenom $Nom" -GivenName $Prenom -Surname $Nom -SamAccountName $Login -AccountPassword (ConvertTo-SecureString $Password -AsPlainText -Force) -Enabled $true -ChangePasswordAtLogon $false -ErrorAction Stop
+    try {
+        # Ajout d'un utilisateur dans l'AD"
+        New-ADUser -Name "$Prenom $Nom" -GivenName $Prenom -Surname $Nom -SamAccountName $Login -AccountPassword (ConvertTo-SecureString $Password -AsPlainText -Force) -Enabled $true -ChangePasswordAtLogon $false -ErrorAction Stop
     
-    Write-Host ""
-    Write-Host "Création de nom dans AD : Réussie" -ForegroundColor Green
-}catch {
-    Write-Host "Erreur dans l'utilisateur" -ForegroundColor Red
-}
+        Write-Host ""
+        Write-Host "Création de nom dans AD : Réussie" -ForegroundColor Green
+    }catch {
+        Write-Host "Erreur dans l'utilisateur" -ForegroundColor Red
+    }
 }
 
 

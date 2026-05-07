@@ -5,6 +5,8 @@ Auteur : MOUSSA Soihiroudine
 # Script : Map-NetworkDrives.ps1
 # Description : Mappe automatiquement des partages réseau
 # =============================================
+
+Version 1.0
 #>
 
 
@@ -33,7 +35,8 @@ foreach ($share in $NetworkShares) {
     # Cette partie la à changer, il faudra que se soit l'utilisateur lui même qui accèpte que se soit supprimé par une double acceptation
     if (Get-PSDrive -Name $driveLetter -ErrorAction SilentlyContinue) {
         Write-Host "Le lecteur $driveLetter est déjà mappé. Il sera d'abord supprimé..."
-        # Remove-PSDrive -Name $driveLetter -Force
+        # Dans l'actuelle il supprime le lecteur quand il passe dans ce block
+        Remove-PSDrive -Name $driveLetter -Force
     }
 
     try {
