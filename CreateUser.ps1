@@ -34,7 +34,7 @@ if (UserExist -User $Login) {
     Write-Host "$Login - Existe" -ForegroundColor Green
 }else {
     Write-Host "$Login - n'existe pas" -ForegroundColor Cyan
-    Write-Host "Création Utilisateur" -ForegroundColor Cyan
+    Write-Host "Création Utilisateur...." -ForegroundColor Cyan
     # On va créer un utilisateur dans l'active directory
     try {
         # Ajout d'un utilisateur dans l'AD"
