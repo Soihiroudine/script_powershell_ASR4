@@ -32,13 +32,14 @@ foreach ($share in $NetworkShares) {
     $password   = $share.Password # Le mot de passe
 
     # Vérifier si le lecteur est déjà mappé
-    # Cette partie la à changer, il faudra que se soit l'utilisateur lui même qui accèpte que se soit supprimé par une double acceptation
+    # si le lecteur est existant plus besoin d'y touché on passe au suivant
     if (Get-PSDrive -Name $driveLetter -ErrorAction SilentlyContinue) {
         Write-Host "Le lecteur $driveLetter est déjà mappé. Il sera d'abord supprimé..."
         # Dans l'actuelle il supprime le lecteur quand il passe dans ce block
-        Remove-PSDrive -Name $driveLetter -Force
+        # Remove-PSDrive -Name $driveLetter -Force
     }
 
+    #ANCHOR Adapter le script pour que ça soit un groupe qui est ajouter dans le lecteur et non un utilisateur
     try {
         if ($user -and $password) {
             # Créer les informations d'identification
