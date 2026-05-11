@@ -9,10 +9,11 @@ Le script va Créer Un utilisateur dans notre domaine active directory
 version 1.2
 #>
 
-# Fonction pour savoir qu'un tuilisateur est existant
+# Fonction pour savoir qu'un utilisateur est existant
+#NOTE - On va ajouter plus d'information en utilsant le nom et prenom de l'utilisateur pour éviter les doublons
 function UserExist {
     param ( [string]$User)
-    return ($null -ne (Get-ADUser -Filter { samAccountName -like $User })) 
+    return ($null -ne (Get-ADUser -Filter { samAccountName -like $User })) # Il retourne $true si l'utilisateur existe et $false si il n'existe pas
 }
 
 # On demande le nom et prénom
