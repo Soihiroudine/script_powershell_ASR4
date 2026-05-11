@@ -14,7 +14,7 @@ $DOMAIN = "TECNOCOP"
 $SERVER1 = "srv-win-1"
 $DOSSIER = "MonDossierPartage"
 $LECTEUR_Z = "Z"
-$GROUPE = ""
+#$GROUPE = ""
 $UTILISATEUR = "soi.mou"
 
 # Définir vos partages ici, c'est une liste qui va avoir comme valeur des dictionnaires
