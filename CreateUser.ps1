@@ -28,7 +28,7 @@ $Login = ($Prenom.Substring(0, 3) + "." + $Nom.Substring(0, 3)).ToLower()
 # Affichage
 Write-Host ""
 Write-Host "Votre Login Générer" -ForegroundColor Green
-Write-Host "Login : $Login"
+Write-Host "Login : $Login" -ForegroundColor Green
 Write-Host ""
 
 if (UserExist -User $Login) {
